@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadece İkimiz İçin ❤️</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffcad4 50%, #ffb3c1 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            perspective: 1500px;
+            position: relative;
+        }
+
+        /* --- ARKA PLAN KALPLERİ --- */
+        .bg-hearts {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .bg-hearts span {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 26, 67, 0.35);
+            animation: floatingHearts 16s linear infinite;
+            bottom: -150px;
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+            transform: scale(1.5);
+        }
+        @keyframes floatingHearts {
+            0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0.9; }
+            100% { transform: translateY(-1200px) rotate(540deg) scale(1.3); opacity: 0; }
+        }
+
+        /* Cam Efektli Premium Ana Kutu */
+        .box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.88); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0px 15px 35px rgba(214, 48, 49, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            transition: max-width 0.5s ease;
+        }
+        .box.fullscreen-mode {
+            max-width: 500px;
+        }
+        h1 { color: #d63031; font-size: 24px; margin: 10px 0; }
+        h2 { color: #636e72; font-size: 18px; margin: 10px 0; }
+        p { font-size: 15px; color: #2d3436; line-height: 26px; text-align: justify; }
+        
+        input {
+            padding: 12px;
+            width: 90%;
+            border: 1px solid #ffcad4;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+        input:focus { outline: none; border-color: #d63031; box-shadow: 0 0 8px rgba(214, 48, 49, 0.2); }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #d63031 0%, #ff1a43 100%);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 6px 15px rgba(214, 48, 49, 0.3);
+        }
+
+        .counter-box {
+            background: rgba(255, 245, 246, 0.9);
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px dashed #d63031;
+            margin: 15px 0;
+        }
+
+        /* Yeni Sade Mektup Kağıdı Düzeni */
+        .mektup-container {
+            background: #fffdf6;
+            border-radius: 16px;
+            padding: 20px 15px;
+            border: 1px solid #ffe3e3;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .kiss-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #fff0f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out, visibility 0.5s;
+        }
+        .kiss-visible { opacity: 1; visibility: visible; }
+        .lips { font-size: 150px; animation: popKiss 0.8s ease-in-out infinite alternate; text-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+
+        .album-content-area {
+            display: none;
+            width: 100%;
+            animation: fadeInPage 0.6s ease-in-out forwards;
+        }
+
+        .page { display: none; animation: fadeInPage 0.8s ease-in-out forwards; }
+        .page.active { display: block; }
+
+        .poem-content {
+            font-style: italic; font-size: 15px; line-height: 26px; color: #4a4a4a; margin: 15px 0; text-align: center;
+        }
+        .poem-stanza { margin-bottom: 20px; }
+        .poem-line { margin-bottom: 4px; }
+
+        .photo-wrapper {
+            position: relative; display: inline-block; margin: 15px 0;
+            border: 4px solid #ff1a43; border-radius: 12px; padding: 6px;
+            box-shadow: 0 10px 25px rgba(255, 26, 67, 0.25); background: #fff;
+            transform: rotate(-1deg); transition: 0.3s;
+        }
+        .photo-wrapper:hover { transform: rotate(0deg) scale(1.02); }
+
+        .rose-svg { position: absolute; width: 40px; height: 40px; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25)); }
+        .rose-top-left { top: -20px; left: -20px; }
+        .rose-bottom-right { bottom: -20px; right: -20px; transform: rotate(180deg); }
+        .love-photo { width: 100%; max-width: 250px; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+                .collage-container { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; padding: 5px; }
+        .polaroid { background: white; padding: 5px 5px 15px 5px; border: 1px solid #ddd; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: 0.3s; }
+        .polaroid img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; border-radius: 2px; }
+        
+        .collage-container .polaroid:nth-child(1) { transform: rotate(-2deg); }
+        .collage-container .polaroid:nth-child(2) { transform: rotate(3deg); }
+        .collage-container .polaroid:nth-child(3) { transform: rotate(-3deg); }
+        .collage-container .polaroid:nth-child(4) { transform: rotate(2deg); }
+        .collage-container .polaroid:hover { transform: rotate(0deg) scale(1.05); box-shadow: 0 8px 16px rgba(254, 67, 101, 0.2); z-index: 2; }
+
+        .collage-note { font-style: italic; font-size: 14px; line-height: 22px; color: #4a4a4a; margin: 15px auto; padding: 0 5px; }
+
+        .next-btn {
+            background: linear-gradient(135deg, #d63031 0%, #ff1a43 100%); color: white; padding: 12px 26px; border: none; border-radius: 50px;
+            font-size: 14px; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(214, 48, 49, 0.3);
+            margin-top: 15px; transition: 0.2s; display: inline-block;
+        }
+        .next-btn:hover { background: #ff1a43; transform: scale(1.05); }
+        .signature { text-align: right; font-style: italic; color: #d63031; font-weight: bold; margin-top: 15px; font-size: 15px; }
+
+        @keyframes popKiss { 0% { transform: scale(0.7); } 100% { transform: scale(1.1); } }
+        @keyframes fadeInPage { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="bg-hearts">
+    <style>
+        .bg-hearts span:nth-child(1) { left: 8%; animation-delay: 0s; animation-duration: 14s; }
+        .bg-hearts span:nth-child(2) { left: 24%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 11s; }
+        .bg-hearts span:nth-child(3) { left: 42%; animation-delay: 4s; animation-duration: 17s; }
+        .bg-hearts span:nth-child(4) { left: 63%; width: 30px; height: 30px; animation-delay: 1s; animation-duration: 12s; }
+        .bg-hearts span:nth-child(5) { left: 78%; animation-delay: 5s; animation-duration: 15s; }
+        .bg-hearts span:nth-child(6) { left: 91%; width: 18px; height: 18px; animation-delay: 3s; animation-duration: 13s; }
+    </style>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div id="kissScreen" class="kiss-animation">
+    <div id="emojiContainer" class="lips">😘</div>
+</div>
+
+<div class="box" id="mainBox">
+    
+    <div id="loginBox">
+        <h2 style="color: #d63031;">Sadece İkimize Özel ❤️</h2>
+        <p style="text-align:center;">Girmek için o özel tarihi yazmalısın hayatımmm:</p>
+        <input type="password" id="passwordInput" placeholder="GGAAYYYY">
+        <br>
+        <button class="btn-primary" onclick="kontrolEt()">Giriş Yap</button>
+    </div>
+
+    <div id="anaIcerik" style="display:none;">
+        
+        <div id="mektupModu">
+            <h1>Hoş Geldin Bitanemmm❤️😘</h1>
+            
+            <div class="counter-box">
+                <p style="margin: 0 0 5px 0; font-size: 14px; color: #636e72; text-align:center;">O büyülü günden beri tam:</p>
+                <div id="sayac" style="font-size: 17px; font-weight: bold; color: #d63031;">Hesaplanıyor...</div>
+                <p style="margin: 5px 0 0 0; font-size: 14px; color: #636e72; text-align:center;">geçti gülümmm😘❤️ 🗓️</p>
+            </div>
+
+            <div class="mektup-container">
+                <h2 style="font-size: 20px; color: #d63031; margin-top: 0; text-align: center;">Canımın İçi, Sevgilim... ❤️😘</h2>
+                <p>
+                   Aşkımmm<br><br>24 Nisan 2026, takvimlerde sadece bir tarih değil, benim için hayatımın yeniden başladığı o gün. Her geçen saniye, seni daha yakından tanımak, gülüşünde kaybolmak bir hediye.
+                </p>
+                <p>
+                   İyi ki bana istek atmışsın. İyi ki o gün yazmışım sana, iyi ki bu yolculuğa seninle çıkmışım. Hayatımın en güzel, en huzurlu sayfalarını seninle birlikte yazıyorum bitanem.
+                </p>
+                <p>
+                   Şimdi arkana yaslan ve senin için hazırladığım diğer sürprizlere göz at gülümmm...
+                </p>
+                <div style="text-align: center;">
+                    <button class="next-btn" onclick="albumModunaGec()">Senin Şiirin Aşkımmm❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="album-content-area" id="albumModu">
+            
+            <div class="page" id="page2">
+                <h1>Gülüşüne Kurban Olduğum ❤️❤️</h1>
+                <div class="poem-content">
+                    <div class="poem-stanza">
+                        <div class="poem-line">Bilmemki naptın sen bana</div>
+                        <div class="poem-line">Üç günde aşık oldum sana</div>
+                        <div class="poem-line">Mutluluğu sende buldum</div>
+                        <div class="poem-line">Yanında olmak huzurdur bana</div>
+                    </div>
+                    <div class="poem-stanza">
+                        <div class="poem-line">Ne bahar isterim artık ne de yaz,</div>
+                        <div class="poem-line">Senden başkası gönlüme olmaz.</div>
+                        <div class="poem-line">Gülüşün cennetin müjdesi gibi,</div>
+                        <div class="poem-line">Seninle geçen ömür asla bitmez</div>
+                    </div>
+                    <div class="poem-stanza">
+                        <div class="poem-line">Çiçeklerden bile güzel olan sen</div>
+                        <div class="poem-line">Hayat anlam kazanıyor güldüğün zaman</div>
+                        <div class="poem-line">Öldüğümde beni yanağındaki çukura gömsünler</div>
+                        <div class="poem-line">Çünkü asıl senden uzak kaldığımda ölürüm ben</div>
+                    </div>
+                </div>
+                <button class="next-btn" onclick="nextPage(3)">Fotoğraflarımız Hayatımmm❤️</button>
+            </div>
+
+            <div class="page" id="page3">
+                <h1>Benim Güzel Dünyama...</h1>
+                <div class="photo-wrapper">
+                    <svg class="rose-svg rose-top-left" viewBox="0 0 64 64"><path d="M32 16c-4-8-14-8-18-2s-2 14 6 20l12 12 12-12c8-6 10-14 6-20s-14-2-18 2z" fill="#ff1a43"/><path d="M32 22c-2-4-9-4-11-1s-1 9 4 13l7 8 7-8c5-4 5-10 4-13s-9-3-11 1z" fill="#b30022"/></svg>
+                    <svg class="rose-svg rose-bottom-right" viewBox="0 0 64 64"><path d="M32 16c-4-8-14-8-18-2s-2 14 6 20l12 12 12-12c8-6 10-14 6-20s-14-2-18 2z" fill="#ff1a43"/><path d="M32 22c-2-4-9-4-11-1s-1 9 4 13l7 8 7-8c5-4 5-10 4-13s-9-3-11 1z" fill="#b30022"/></svg>
+                    <img src="https://r.resimlink.com/c_yFaL.jpg" alt="Biz 1" class="love-photo">
+                </div>
+                <p>
+                    Hayatıma girdiğin günden beri her anımı, her saniyemi güzelleştirdiğin için teşekkür ederim. 
+                    Seninle geçen her gün, yan yana olduğumuz her an benim için dünyalara bedel. Fotoğrafımıza 
+                    her baktığımda ne kadar şanslı olduğumu bir kez daha anlıyorum.
+                </p>
+                <button class="next-btn" onclick="nextPage(4)">Sonraki Anımız Bitanemmm❤️</button>
+            </div>
+
+            <div class="page" id="page4">
+                <h1>Gülüşünde Huzur Bulduğum...</h1>
+                <div class="photo-wrapper">
+                    <svg class="rose-svg rose-top-left" viewBox="0 0 64 64"><path d="M32 16c-4-8-14-8-18-2s-2 14 6 20l12 12 12-12c8-6 10-14 6-20s-14-2-18 2z" fill="#ff1a43"/><path d="M32 22c-2-4-9-4-11-1s-1 9 4 13l7 8 7-8c5-4 5-10 4-13s-9-3-11 1z" fill="#b30022"/></svg>
+                    <svg class="rose-svg rose-bottom-right" viewBox="0 0 64 64"><path d="M32 16c-4-8-14-8-18-2s-2 14 6 20l12 12 12-12c8-6 10-14 6-20s-14-2-18 2z" fill="#ff1a43"/><path d="M32 22c-2-4-9-4-11-1s-1 9 4 13l7 8 7-8c5-4 5-10 4-13s-9-3-11 1z" fill="#b30022"/></svg>
+                    <img src="https://r.resimlink.com/VJLrN8Acn.jpg" alt="Biz 2" class="love-photo">
+                </div>
+                <p>
+                    Seninle paylaştığım her yeni an, albümüme eklenen en değerli parça oluyor. Yanındayken zamanın 
+                    nasıl geçtiğini unutuyorum ve yüzündeki o tebessüm, benim bu hayattaki en büyük huzur kaynağım.
+                </p>
+                <button class="next-btn" onclick="nextPage(5)">Sonraki Anımız Balımmm ❤️</button>
+            </div>
+
+            <div class="page" id="page5">
+                <h1>Seninle Geçen Her An...</h1>
+                <div class="photo-wrapper">
+                    <svg class="rose-svg rose-top-left" viewBox="0 0 64 64"><path d="M32 16c-4-8-14-8-18-2s-2 14 6 20l12 12 12-12c8-6 10-14 6-20s-14-2-18 2z" fill="#ff1a43"/><path d="M32 22c-2-4-9-4-11-1s-1 9 4 13l7 8 7-8c5-4 5-10 4-13s-9-3-11 1z" fill="#b30022"/></svg>
+                    <svg class="rose-svg rose-bottom-right" viewBox="0 0 64 64"><path d="M32 16c-4-8-14-8-18-2s-2 14 6 20l12 12 12-12c8-6 10-14 6-20s-14-2-18 2z" fill="#ff1a43"/><path d="M32 22c-2-4-9-4-11-1s-1 9 4 13l7 8 7-8c5-4 5-10 4-13s-9-3-11 1z" fill="#b30022"/></svg>
+                    <img src="https://r.resimlink.com/lXWy3p.jpg" alt="Biz 3" class="love-photo">
+                </div>
+                <p>
+                    Geleceğin her gününü, seninle daha da anlamlı kılmak için sabırsızlanıyorum. Seninle aynı gökyüzünün altında olmak harika ama seninle el ele yeni yerler keşfedeceğimiz yolları düşündükçe içim kıpır kıpır oluyor.
+                </p>
+                <button class="next-btn" onclick="nextPage(6)">Sonraki Anımız Ömrümmm ❤️</button>
+                            </div>
+
+            <div class="page" id="page6">
+                <h1>Sen Benim En Güzel Yanımsın...</h1>
+                <div class="photo-wrapper">
+                    <svg class="rose-svg rose-top-left" viewBox="0 0 64 64"><path d="M32 16c-4-8-14-8-18-2s-2 14 6 20l12 12 12-12c8-6 10-14 6-20s-14-2-18 2z" fill="#ff1a43"/><path d="M32 22c-2-4-9-4-11-1s-1 9 4 13l7 8 7-8c5-4 5-10 4-13s-9-3-11 1z" fill="#b30022"/></svg>
+                    <svg class="rose-svg rose-bottom-right" viewBox="0 0 64 64"><path d="M32 16c-4-8-14-8-18-2s-2 14 6 20l12 12 12-12c8-6 10-14 6-20s-14-2-18 2z" fill="#ff1a43"/><path d="M32 22c-2-4-9-4-11-1s-1 9 4 13l7 8 7-8c5-4 5-10 4-13s-9-3-11 1z" fill="#b30022"/></svg>
+                    <img src="https://r.resimlink.com/Svh7N.jpg" alt="Biz 4" class="love-photo">
+                </div>
+                <p>
+                    Birlikte kurduğumuz o gezme hayalini, adım adım gerçeğe dönüştürmek için sabırsızlanıyorum. Dünyanın en güzel manzarası bile senin gülüşün kadar güzel olamaz. Seni çok seviyorum.
+                </p>
+                <button class="next-btn" onclick="nextPage(7)">Beraber Nice Anılara Ruh Eşimmm ❤️ ❤️ ❤️</button>
+            </div>
+
+            <div class="page" id="page7">
+                <h1>Bizim Hikayemiz...</h1>
+                <div class="collage-container">
+                    <div class="polaroid"><img src="https://r.resimlink.com/c_yFaL.jpg" alt="Kolaj 1"></div>
+                    <div class="polaroid"><img src="https://r.resimlink.com/VJLrN8Acn.jpg" alt="Kolaj 2"></div>
+                    <div class="polaroid"><img src="https://r.resimlink.com/lXWy3p.jpg" alt="Kolaj 3"></div>
+                    <div class="polaroid"><img src="https://r.resimlink.com/Svh7N.jpg" alt="Kolaj 4"></div>
+                </div>
+                <div class="collage-note">
+                    Yeni resimlerimiz, yeni heyecanlar... Zaman geçiyor ama seninle biriktirdiğimiz anların güzelliği hiç değişmiyor. Bu hikaye hiç bitmeyecek... ❤️
+                </div>
+                <div class="signature">Seni çok seven bitanennn❤️❤️❤️<br>Sonsuza Dek... ❤️</div>
+                <button class="next-btn" onclick="mektubaGeriDon()">Başa Dönebilirsin Canımın İçiiiiii ❤️❤️❤️❤️❤️ </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function kontrolEt() {
+    var sifre = document.getElementById("passwordInput").value;
+    if(sifre === "24042026") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("anaIcerik").style.display = "block";
+        sayacGuncelle();
+        setInterval(sayacGuncelle, 1000);
+    } else {
+        alert("Bu tarih doğru değil aşkımmm, tekrar dene... 🤔");
+    }
+}
+
+document.getElementById('passwordInput').addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') { kontrolEt(); }
+});
+
+function sayacGuncelle() {
+    var baslangic = new Date("2026-04-24T16:01:00").getTime();
+    var simdi = new Date().getTime();
+    var fark = simdi - baslangic;
+    var gun = Math.floor(fark / (1000 * 60 * 60 * 24));
+    var saat = Math.floor((fark % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var dakika = Math.floor((fark % (1000 * 60 * 60)) / (1000 * 60));
+    var saniye = Math.floor((fark % (1000 * 60)) / 1000);
+    document.getElementById("sayac").innerHTML = gun + " Gün, " + saat + " Saat, " + dakika + " Dakika, " + saniye + " Saniye";
+}
+
+function albumModunaGec() {
+    const kissScreen = document.getElementById('kissScreen');
+    const emojiContainer = document.getElementById('emojiContainer');
+    
+    emojiContainer.innerHTML = "❤️";
+    kissScreen.classList.add('kiss-visible');
+    
+    setTimeout(() => {
+        document.getElementById("mektupModu").style.display = "none";
+        document.getElementById("albumModu").style.display = "block";
+        document.getElementById("mainBox").classList.add("fullscreen-mode");
+        
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.getElementById('page2').classList.add('active');
+    }, 600);
+
+    setTimeout(() => {
+        kissScreen.classList.remove('kiss-visible');
+        window.scrollTo(0, 0);
+    }, 1400);
+}
+
+function nextPage(pageNumber) {
+    const kissScreen = document.getElementById('kissScreen');
+    const emojiContainer = document.getElementById('emojiContainer');
+    
+    emojiContainer.innerHTML = "❤️";
+    kissScreen.classList.add('kiss-visible');
+    
+    setTimeout(() => {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.getElementById('page' + pageNumber).classList.add('active');
+    }, 600);
+
+    setTimeout(() => {
+        kissScreen.classList.remove('kiss-visible');
+        window.scrollTo(0, 0);
+    }, 1400);
+}
+
+function mektubaGeriDon() {
+    const kissScreen = document.getElementById('kissScreen');
+    const emojiContainer = document.getElementById('emojiContainer');
+    
+    emojiContainer.innerHTML = "😘";
+    kissScreen.classList.add('kiss-visible');
+    
+    setTimeout(() => {
+        document.getElementById("albumModu").style.display = "none";
+        document.getElementById("mektupModu").style.display = "block";
+        document.getElementById("mainBox").classList.remove("fullscreen-mode");
+    }, 600);
+
+    setTimeout(() => {
+        kissScreen.classList.remove('kiss-visible');
+        window.scrollTo(0, 0);
+    }, 1400);
+}
+        
+
+// --- Tamamen Güvenli Yerel Ziyaretçi Sayacı ---
+function yerelSayacGuncelle() {
+    let ziyaretSayisi = localStorage.getItem('site_ziyaret_adedi');
+    if (!ziyaretSayisi) {
+        ziyaretSayisi = 1;
+    } else {
+        ziyaretSayisi = parseInt(ziyaretSayisi) + 1;
+    }
+    localStorage.setItem('site_ziyaret_adedi', ziyaretSayisi);
+    
+    const sayacDiv = document.createElement('div');
+    sayacDiv.style.position = 'fixed';
+    sayacDiv.style.bottom = '5px';
+    sayacDiv.style.right = '5px';
+    sayacDiv.style.fontSize = '10px';
+    sayacDiv.style.color = '#d63031';
+    sayacDiv.style.opacity = '0.15';
+    sayacDiv.style.zIndex = '99999';
+    sayacDiv.style.pointerEvents = 'none';
+    sayacDiv.innerText = "Giriş: " + ziyaretSayisi;
+    document.body.appendChild(sayacDiv);
+}
+
+const orjinalKontrolEt = kontrolEt;
+kontrolEt = function() {
+    orjinalKontrolEt();
+    if(document.getElementById("anaIcerik").style.display === "block") {
+        yerelSayacGuncelle();
+    }
+}
+</script>
+
+</body>
+</html>
+
